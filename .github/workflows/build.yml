@@ -4,7 +4,7 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Build
         run: |
           sudo apt-get update -y
@@ -14,7 +14,7 @@ jobs:
       - name: Upload
         if: ${{ github.ref == 'refs/heads/master' }}
         run: |
-          git clone --depth 1 https://${{ secrets.GH_TOKEN }}@github.com/openturns/openturns.github.io.git /tmp/io
+          git clone --depth 1 https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/openturns/openturns.github.io.git /tmp/io
           mkdir -p /tmp/io/www
           cp -r * /tmp/io/www
           cd /tmp/io
